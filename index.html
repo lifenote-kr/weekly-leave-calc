@@ -656,12 +656,13 @@ button{cursor:pointer}
   <!-- ============================================================ CTA -->
   <section class="cta" aria-labelledby="cta-title">
     <div>
-      <p class="kicker">근로소득 정산 안내</p>
-      <h2 id="cta-title">주휴·연차수당은 근로소득에 합산 과세됩니다 — 연말정산 환급액도 확인해 보세요</h2>
-      <p>연차수당·주휴수당도 근로소득으로 과세되어 연말정산에 합산됩니다. 2027 연말정산·절세 자동계산 전체판(엑셀 6시트 · 수식 310개 · PDF 8p 가이드)으로 예상 환급액과 항목별 절세 효과를 정리해 보세요.</p>
+      <p class="kicker">전체판 안내 — 주휴·연차·급여 자동계산</p>
+      <h2 id="cta-title">계산만으로 부족할 때 — 주휴·연차·급여 자동계산 엑셀+PDF 세트</h2>
+      <p>이 계산기의 계산식을 그대로 담은 엑셀 5시트(주휴수당 · 실질 시급 · 연차수당 · 12개월 급여 기록장 · 수령 체크리스트)와 A4 8페이지 가이드입니다. 매달 근무시간을 기록하고 연간 합계·실수령액까지 정리해 보세요.</p>
     </div>
-    <a class="cta-btn" id="cta-link" href="https://kmong.com/self-marketing/957610/wG5dH0uoSY" target="_blank" rel="noopener">2027 연말정산 절세 자동계산 전체판 보기</a>
-    <p class="cta-note" id="cta-note">한국어판 · 새 창에서 크몽 판매 페이지가 열립니다 · 구성과 가격은 판매 페이지에서 확인하세요.</p>
+    <a class="cta-btn" id="cta-link" href="https://qwerflux40.gumroad.com/l/hourly-pay-overtime-leave-tracker" target="_blank" rel="noopener">주휴·연차·급여 자동계산 세트 보기</a>
+    <p class="cta-note" id="cta-note">새 창에서 검로드 판매 페이지가 열립니다(영문판 엑셀·PDF) · 구성과 가격은 판매 페이지에서 확인하세요.</p>
+    <p class="cta-note" id="cta-note-alt">연차수당·주휴수당도 근로소득으로 합산 과세됩니다 — 연말정산 환급액은 <a href="https://kmong.com/self-marketing/957610/wG5dH0uoSY" target="_blank" rel="noopener" style="color:#bfeee0;text-decoration:underline">2027 연말정산 절세 자동계산 전체판</a>에서 확인하세요.</p>
   </section>
 
   <!-- ============================================================ FAQ -->
@@ -707,13 +708,17 @@ button{cursor:pointer}
 <script>
 /* ==========================================================================
    CONFIG — 판매 링크 교체 지점
-   · productUrl : 라이브 상품(검로드 3호 '연말정산·절세 자동계산 세트')
-   · kmongUrl   : 크몽 한국어판(3호 #957610 승인, 셀프마케팅 링크) — 있으면 CTA가 이 링크를 씁니다 (productUrl보다 우선)
+   · productUrl  : 라이브 상품(검로드 7호 '2026 Hourly Pay, Overtime & Leave Tracker') — CTA 기본 링크
+   · kmongUrl7   : 크몽 한국어판 7호(#991560) 승인 후 셀프마케팅 링크를 넣으면 CTA가 이 링크를 씁니다 (productUrl보다 우선). 승인 전에는 빈 문자열
+   · kmongUrl    : 기존 3호(#957610) 셀프마케팅 링크 — CTA 아래 보조 링크(연말정산)에 계속 사용
    ========================================================================== */
 var CONFIG = {
-  productUrl: "https://qwerflux40.gumroad.com/l/year-end-tax-deduction-receipt-tracker",
+  productUrl: "https://qwerflux40.gumroad.com/l/hourly-pay-overtime-leave-tracker",
   storeUrl: "https://qwerflux40.gumroad.com",
+  /* 기존 3호(연말정산) 셀프마케팅 링크 — CTA 아래 보조 링크에 계속 사용 */
   kmongUrl: "https://kmong.com/self-marketing/957610/wG5dH0uoSY",
+  /* 크몽 7호(#991560, 승인 전) 승인 후 셀프마케팅 URL을 넣으면 CTA가 자동으로 크몽 링크로 바뀝니다 */
+  kmongUrl7: "",
   dataAsOf: "2026-12-25"
 };
 
@@ -1254,14 +1259,14 @@ var WeeklyLeaveCalc = (function () {
   /* ---------------- CTA ---------------- */
   function initCta() {
     var link = $("cta-link"), note = $("cta-note");
-    var kmong = (CONFIG.kmongUrl || "").trim();
+    var kmong = (CONFIG.kmongUrl7 || "").trim();
     var url = kmong || CONFIG.productUrl;
     if (url) link.href = url;
     if (kmong) {
-      link.setAttribute("aria-label", "2027 연말정산 절세 자동계산 전체판 보기 (크몽, 새 창)");
+      link.setAttribute("aria-label", "주휴·연차·급여 자동계산 세트 보기 (크몽, 새 창)");
       note.textContent = "한국어판 · 새 창에서 크몽 판매 페이지가 열립니다 · 구성과 가격은 판매 페이지에서 확인하세요.";
     } else {
-      link.setAttribute("aria-label", "2027 연말정산 절세 자동계산 전체판 보기 (검로드, 새 창)");
+      link.setAttribute("aria-label", "주휴·연차·급여 자동계산 세트 보기 (검로드, 새 창)");
       note.textContent = "새 창에서 검로드 판매 페이지가 열립니다(영문판 엑셀·PDF) · 구성과 가격은 판매 페이지에서 확인하세요.";
     }
   }
