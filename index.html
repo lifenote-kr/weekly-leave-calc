@@ -741,7 +741,7 @@ button{cursor:pointer}
 /* ==========================================================================
    CONFIG — 판매 링크 교체 지점
    · productUrl  : 라이브 상품(검로드 7호 '2026 Hourly Pay, Overtime & Leave Tracker') — CTA 기본 링크
-   · kmongUrl7   : 크몽 한국어판 7호(#991560) 승인 후 셀프마케팅 링크를 넣으면 CTA가 이 링크를 씁니다 (productUrl보다 우선). 승인 전에는 빈 문자열
+   · kmongUrl7   : 크몽 한국어판 7호(#991560) 승인(2026-12-30) — 셀프마케팅 링크(수익금 90% 정산). 값이 있으면 CTA가 이 링크를 씁니다 (productUrl보다 우선)
    · kmongUrl    : 기존 3호(#957610) 셀프마케팅 링크 — CTA 아래 보조 링크(연말정산)에 계속 사용
    ========================================================================== */
 var CONFIG = {
@@ -749,8 +749,8 @@ var CONFIG = {
   storeUrl: "https://qwerflux40.gumroad.com",
   /* 기존 3호(연말정산) 셀프마케팅 링크 — CTA 아래 보조 링크에 계속 사용 */
   kmongUrl: "https://kmong.com/self-marketing/957610/wG5dH0uoSY",
-  /* 크몽 7호(#991560, 승인 전) 승인 후 셀프마케팅 URL을 넣으면 CTA가 자동으로 크몽 링크로 바뀝니다 */
-  kmongUrl7: "",
+  /* 크몽 7호(#991560) 승인(2026-12-30) — 셀프마케팅 링크(수익금 90% 정산). CTA가 자동으로 크몽 링크로 바뀝니다 */
+  kmongUrl7: "https://kmong.com/self-marketing/991560/vMuRC5Zd0O",
   dataAsOf: "2026-12-25"
 };
 
